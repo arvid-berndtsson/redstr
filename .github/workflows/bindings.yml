@@ -107,10 +107,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # ubuntu-latest (26.04) no longer provides Python 3.9 via setup-python,
-        # so pin Linux to 24.04 to keep testing the full supported range.
-        os: [ubuntu-24.04, macos-latest, windows-latest]
-        python: ['3.9', '3.10', '3.11', '3.12']
+        # Only versions with more than two years left before end of life.
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ['3.13', '3.14', '3.15']
     steps:
       - uses: actions/checkout@v4
         with:
