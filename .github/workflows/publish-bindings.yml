@@ -32,11 +32,12 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
       - name: Update package versions to match tag
         run: |
           TAG_VERSION="${{ inputs.release_ref_name }}"
+          TAG_VERSION="${TAG_VERSION#v}"
           WORKSPACE_VERSION=$(grep '^version = ' Cargo.toml | head -1 | sed 's/version = "\(.*\)"/\1/')
           NODE_VERSION=$(node -p "require('./bindings/node/package.json').version")
           PYTHON_VERSION=$(python - <<'PY'
@@ -106,6 +107,7 @@ jobs:
       - name: Update package versions to match tag
         run: |
           TAG_VERSION="${{ inputs.release_ref_name }}"
+          TAG_VERSION="${TAG_VERSION#v}"
           WORKSPACE_VERSION=$(grep '^version = ' Cargo.toml | head -1 | sed 's/version = "\(.*\)"/\1/')
           NODE_VERSION=$(node -p "require('./bindings/node/package.json').version")
           PYTHON_VERSION=$(python - <<'PY'
@@ -173,11 +175,12 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
       - name: Update package versions to match tag
         run: |
           TAG_VERSION="${{ inputs.release_ref_name }}"
+          TAG_VERSION="${TAG_VERSION#v}"
           WORKSPACE_VERSION=$(grep '^version = ' Cargo.toml | head -1 | sed 's/version = "\(.*\)"/\1/')
           NODE_VERSION=$(node -p "require('./bindings/node/package.json').version")
           PYTHON_VERSION=$(python - <<'PY'
